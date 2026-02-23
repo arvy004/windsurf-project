@@ -64,7 +64,7 @@
                                 <i class="fas fa-clock"></i>
                                 <span>2 minute read</span>
                             </div>
-                            <button class="primary-btn">Read Now</button>
+                            <button class="primary-btn" onclick="openDailySummary()">Read Now</button>
                         </div>
                     </div>
 
@@ -202,31 +202,31 @@
                             <p>Match events with themes</p>
                         </div>
 
-                        <div class="game-card glass-card">
+                        <div class="game-card glass-card" onclick="openQuickQuiz()">
                             <i class="fas fa-question-circle game-icon"></i>
                             <h3>Quick Quiz</h3>
                             <p>Test your knowledge</p>
                         </div>
 
-                        <div class="game-card glass-card">
+                        <div class="game-card glass-card" onclick="openTimedChallenge()">
                             <i class="fas fa-clock game-icon"></i>
                             <h3>Timed Challenge</h3>
-                            <p>Race against the clock</p>
+                            <p>Race against clock</p>
                         </div>
 
-                        <div class="game-card glass-card">
+                        <div class="game-card glass-card" onclick="openFlashcards()">
                             <i class="fas fa-layer-group game-icon"></i>
                             <h3>Flashcard Mode</h3>
                             <p>Review key concepts</p>
                         </div>
 
-                        <div class="game-card glass-card">
+                        <div class="game-card glass-card" onclick="openSpeedRound()">
                             <i class="fas fa-bolt game-icon"></i>
                             <h3>Speed Round</h3>
                             <p>Rapid-fire questions</p>
                         </div>
 
-                        <div class="game-card glass-card">
+                        <div class="game-card glass-card" onclick="openConceptMatch()">
                             <i class="fas fa-brain game-icon"></i>
                             <h3>Concept Match</h3>
                             <p>Connect ideas</p>
@@ -405,6 +405,9 @@
                 </div>
             </div>
         </div>
+
+        <!-- Include modals -->
+        <div id="modalContainer"></div>
     </div>
 
     <script src="script.js"></script>

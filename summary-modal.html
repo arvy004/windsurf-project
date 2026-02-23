@@ -1,0 +1,41 @@
+<!-- Daily Summary Modal -->
+<div id="summaryModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Night - Daily Summary</h2>
+            <button class="close-btn" onclick="closeSummary()">&times;</button>
+        </div>
+        <div class="summary-content">
+            <div class="summary-tabs">
+                <button class="summary-tab active" onclick="showSummarySection('context')">Context</button>
+                <button class="summary-tab" onclick="showSummarySection('events')">Core Events</button>
+                <button class="summary-tab" onclick="showSummarySection('themes')">Themes</button>
+                <button class="summary-tab" onclick="showSummarySection('impact')">Why It Matters</button>
+            </div>
+            
+            <div class="summary-section active" id="context">
+                <h3>Context</h3>
+                <p>Written in 1956, this memoir emerged from Elie Wiesel's need to bear witness to the atrocities he witnessed as a teenager. The book became a foundational text for Holocaust literature and education worldwide.</p>
+            </div>
+            
+            <div class="summary-section" id="events">
+                <h3>Core Events</h3>
+                <p>Wiesel recounts his deportation from Romania to Auschwitz, where he was separated from his mother and sister. He and his father endured forced labor, starvation, and the death march to Buchenwald. His father's death shortly before liberation marked a profound turning point.</p>
+            </div>
+            
+            <div class="summary-section" id="themes">
+                <h3>Themes</h3>
+                <p>The memoir explores the loss of faith in the face of extreme suffering, the persistence of humanity amid dehumanization, and the moral responsibility to remember and testify. Wiesel questions how God could allow such suffering to exist.</p>
+            </div>
+            
+            <div class="summary-section" id="impact">
+                <h3>Why It Matters</h3>
+                <p>Night serves as both historical testimony and philosophical reflection on human nature. It reminds readers that genocide begins with dehumanization and that bearing witness is essential to preventing future atrocities.</p>
+            </div>
+        </div>
+        <div class="summary-actions">
+            <button class="primary-btn" onclick="markComplete()">Mark as Complete</button>
+            <button class="secondary-btn" onclick="takeQuiz()">Take Quiz</button>
+        </div>
+    </div>
+</div>
