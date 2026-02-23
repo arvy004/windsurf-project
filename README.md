@@ -1,38 +1,38 @@
-# 📚 Scurry - Gamified Reading Platform
+# Scurry - Gamified Reading Platform
 
 A modern, interactive web application that transforms reading into an engaging gamified experience. Track your progress, earn XP, compete with friends, and discover amazing books.
 
-## ✨ Features
+## Features
 
-### 🏠 **Home Dashboard**
+### Home Dashboard
 - **Dynamic Greetings**: Time-based personalized greetings (Good morning/afternoon/evening)
 - **XP & Level System**: Track your reading progress with visual XP rings
 - **Daily Summaries**: Get curated book summaries with completion rewards
 - **Reading Streaks**: Maintain your reading habit with streak tracking
 - **Continue Reading**: Pick up where you left off with progress indicators
 
-### 📚 **Library**
+### Library
 - **Book Discovery**: Browse curated collection of amazing books
 - **Category Filtering**: Filter by Memoir, Science, History, and more
 - **Search Functionality**: Find books quickly and easily
 - **Interactive Cards**: Click to explore detailed book information
 
-### 🎮 **Gamified Learning**
+### Gamified Learning
 - **Quick Quiz**: Test your knowledge with interactive quizzes
 - **Memory Match**: Fun card-matching games with book themes
 - **Timed Challenges**: Race against the clock in reading challenges
 - **Weekly Challenges**: Complete goals to earn bonus XP
 - **Leaderboards**: Compete with readers globally
 
-### 🏆 **Progress & Achievement**
+### Progress & Achievement
 - **XP System**: Earn points for reading, quizzes, and challenges
 - **Level Progression**: Advance through levels as you read more
 - **Achievement Badges**: Unlock special achievements
 - **Streak Tracking**: Build and maintain reading habits
 
-## 🚀 Quick Start
+## Quick Start
 
-### **Local Development**
+### Local Development
 1. **Clone the repository**:
    ```bash
    git clone https://github.com/arvy004/windsurf-project.git
@@ -57,10 +57,10 @@ A modern, interactive web application that transforms reading into an engaging g
    # Right-click index.html → "Open with Live Server"
    ```
 
-### **Live Demo**
-🌐 **Try it now**: [Your Vercel URL Here]
+### Live Demo
+**Try it now**: [Your Vercel URL Here]
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript
 - **Styling**: CSS Grid, Flexbox, CSS Variables
@@ -69,54 +69,54 @@ A modern, interactive web application that transforms reading into an engaging g
 - **Storage**: LocalStorage for user data persistence
 - **Responsive**: Mobile-first design approach
 
-## 📱 Features Overview
+## Features Overview
 
-### **Interactive Elements**
-- ✅ Dynamic user greetings with time awareness
-- ✅ Clickable book cards with hover effects
-- ✅ Functional quiz system with XP rewards
-- ✅ Memory match game with scoring
-- ✅ Progress bars and visual feedback
-- ✅ Keyboard navigation support
-- ✅ Focus states for accessibility
+### Interactive Elements
+- Dynamic user greetings with time awareness
+- Clickable book cards with hover effects
+- Functional quiz system with XP rewards
+- Memory match game with scoring
+- Progress bars and visual feedback
+- Keyboard navigation support
+- Focus states for accessibility
 
-### **User Experience**
-- 🎨 **Liquid Glass Aesthetic**: Modern, clean design with blur effects
-- 🌈 **Gradient Backgrounds**: Beautiful color transitions
-- ⚡ **Smooth Animations**: Micro-interactions throughout
-- 📱 **Fully Responsive**: Works on all devices
-- ♿ **Accessibility**: ARIA labels, keyboard navigation
+### User Experience
+- **Liquid Glass Aesthetic**: Modern, clean design with blur effects
+- **Gradient Backgrounds**: Beautiful color transitions
+- **Smooth Animations**: Micro-interactions throughout
+- **Fully Responsive**: Works on all devices
+- **Accessibility**: ARIA labels, keyboard navigation
 
-### **Data Persistence**
-- 💾 **User Profile**: Name, level, XP, streak saved locally
-- 📊 **Reading Progress**: Track completed books and summaries
-- 🏆 **Achievement System**: Unlock and display badges
-- 🔄 **Auto-save**: Progress saved automatically
+### Data Persistence
+- **User Profile**: Name, level, XP, streak saved locally
+- **Reading Progress**: Track completed books and summaries
+- **Achievement System**: Unlock and display badges
+- **Auto-save**: Progress saved automatically
 
-## 🎯 How to Use
+## How to Use
 
-### **First Time Setup**
+### First Time Setup
 1. Open the app in your browser
 2. Enter your name when prompted
 3. Start exploring the dashboard
 
-### **Daily Routine**
+### Daily Routine
 1. **Check Daily Summary**: Read today's featured book summary
 2. **Take the Quiz**: Test your understanding and earn XP
 3. **Continue Reading**: Pick up where you left off
 4. **Play Games**: Practice with Memory Match and other challenges
 
-### **Progress Tracking**
+### Progress Tracking
 - **XP System**: Earn 25 XP for daily summaries, 10-20 XP for quizzes
 - **Level Up**: Advance levels as you accumulate XP
 - **Maintain Streak**: Read daily to build your streak
 - **Complete Challenges**: Weekly goals for bonus rewards
 
-## 🤝 Contributing
+## Contributing
 
 We welcome contributions! Here's how to get started:
 
-### **Setup Development Environment**
+### Setup Development Environment
 1. Fork the repository
 2. Clone your fork locally
 3. Create a feature branch: `git checkout -b feature/amazing-feature`
@@ -126,16 +126,16 @@ We welcome contributions! Here's how to get started:
 7. Push to your fork: `git push origin feature/amazing-feature`
 8. Open a Pull Request
 
-### **Development Guidelines**
+### Development Guidelines
 - **Code Style**: Follow existing code patterns
 - **Testing**: Test on multiple browsers and devices
 - **Accessibility**: Ensure keyboard navigation and screen reader support
 - **Performance**: Optimize for fast loading
 - **Documentation**: Update README for new features
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
-### **Common Issues**
+### Common Issues
 
 **Icons Not Showing**
 - Ensure Font Awesome CDN is accessible
@@ -157,50 +157,50 @@ We welcome contributions! Here's how to get started:
 - Check browser zoom level
 - Test on different screen sizes
 
-### **Getting Help**
-- 📋 **Check Issues**: [GitHub Issues](https://github.com/arvy004/windsurf-project/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/arvy004/windsurf-project/discussions)
-- 🐛 **Report Bugs**: Create new issue with detailed description
+### Getting Help
+- **Check Issues**: [GitHub Issues](https://github.com/arvy004/windsurf-project/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/arvy004/windsurf-project/discussions)
+- **Report Bugs**: Create new issue with detailed description
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Font Awesome**: For amazing icons
 - **Google Fonts**: For beautiful typography
 - **Open Source Community**: For inspiration and tools
 
-## 🚀 Deployment
+## Deployment
 
-### **Vercel (Recommended)**
+### Vercel (Recommended)
 1. Connect your GitHub repository to Vercel
 2. Configure build settings (if needed)
 3. Deploy automatically on push
 
-### **Netlify**
+### Netlify
 1. Drag and drop project folder
 2. Or connect GitHub repository
 3. Deploy automatically
 
-### **GitHub Pages**
+### GitHub Pages
 1. Go to repository Settings → Pages
 2. Select source branch
 3. Deploy at `https://username.github.io/repository`
 
-## 📊 Project Status
+## Project Status
 
-- ✅ **Core Features**: Complete
-- ✅ **Responsive Design**: Complete
-- ✅ **Accessibility**: Complete
-- ✅ **Performance**: Optimized
-- 🔄 **Backend Integration**: In Progress
-- 🔄 **Multiplayer Features**: Planned
-- 🔄 **Mobile App**: Planned
+- **Core Features**: Complete
+- **Responsive Design**: Complete
+- **Accessibility**: Complete
+- **Performance**: Optimized
+- **Backend Integration**: In Progress
+- **Multiplayer Features**: Planned
+- **Mobile App**: Planned
 
 ---
 
-**Made with ❤️ for book lovers everywhere**
+**Made with love for book lovers everywhere**
 
-**Happy Reading! 📚✨**
+**Happy Reading!**
