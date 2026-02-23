@@ -39,11 +39,11 @@
             <div id="home" class="tab-pane active">
                 <div class="container">
                     <div class="greeting-section">
-                        <h1 class="greeting">Good evening, Arvy</h1>
+                        <h1 class="greeting" id="userGreeting">Good evening, Arvy</h1>
                         <div class="xp-ring">
                             <div class="ring-progress">
-                                <div class="level">7</div>
-                                <div class="level-label">LVL</div>
+                                <div class="level" id="userLevel">7</div>
+                                <div class="level-label">Level</div>
                             </div>
                         </div>
                     </div>
@@ -72,11 +72,10 @@
                         <div class="streak-info">
                             <div class="flame-icon">
                                 <i class="fas fa-fire"></i>
-                                <span>7</span>
                             </div>
                             <div class="streak-details">
                                 <div class="streak-label">Current Streak</div>
-                                <div class="streak-days">7 days</div>
+                                <div class="streak-days" id="streakDays">7-day streak</div>
                             </div>
                         </div>
                     </div>
@@ -84,19 +83,40 @@
                     <div class="section">
                         <h2>Continue Reading</h2>
                         <div class="book-scroll">
-                            <div class="book-card">
+                            <div class="book-card" onclick="openBookDetail('Brief History')">
                                 <div class="book-cover-small" style="background: linear-gradient(135deg, #B7FF3C, #5A4DFF);">
                                     <span>Brief History</span>
                                 </div>
+                                <div class="book-info-small">
+                                    <h4>A Brief History of Time</h4>
+                                    <p>Stephen Hawking</p>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%;"></div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="book-card">
+                            <div class="book-card" onclick="openBookDetail('Immortal Life')">
                                 <div class="book-cover-small" style="background: linear-gradient(135deg, #2ED3FF, #B7FF3C);">
                                     <span>Immortal Life</span>
                                 </div>
+                                <div class="book-info-small">
+                                    <h4>The Immortal Life of Henrietta Lacks</h4>
+                                    <p>Rebecca Skloot</p>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 40%;"></div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="book-card">
+                            <div class="book-card" onclick="openBookDetail('Sapiens')">
                                 <div class="book-cover-small" style="background: linear-gradient(135deg, #5A4DFF, #B7FF3C);">
                                     <span>Sapiens</span>
+                                </div>
+                                <div class="book-info-small">
+                                    <h4>Sapiens</h4>
+                                    <p>Yuval Noah Harari</p>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%;"></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -107,7 +127,12 @@
                             <div class="challenge-info">
                                 <h3>Weekly Challenge</h3>
                                 <p>Complete 5 summaries this week</p>
-                                <div class="progress">3/5 completed</div>
+                                <div class="challenge-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 60%;"></div>
+                                    </div>
+                                    <div class="progress-text">3/5 completed</div>
+                                </div>
                             </div>
                             <i class="fas fa-trophy challenge-icon"></i>
                         </div>

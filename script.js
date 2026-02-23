@@ -1,7 +1,65 @@
 // Scurry Web App JavaScript
 
+// User Authentication System
+let currentUser = {
+    name: localStorage.getItem('userName') || 'there',
+    level: parseInt(localStorage.getItem('userLevel') || '7'),
+    xp: parseInt(localStorage.getItem('totalXP') || '0'),
+    streak: parseInt(localStorage.getItem('userStreak') || '7')
+};
+
+// Time-based greeting function
+function getGreetingForTime(date) {
+    const hour = date.getHours();
+    if (hour >= 5 && hour <= 11) return 'Good morning';
+    if (hour >= 12 && hour <= 17) return 'Good afternoon';
+    return 'Good evening';
+}
+
+// Update user greeting
+function updateUserGreeting() {
+    const greeting = getGreetingForTime(new Date());
+    const greetingElement = document.getElementById('userGreeting');
+    if (greetingElement) {
+        greetingElement.textContent = `${greeting}, ${currentUser.name}`;
+    }
+    
+    // Update level
+    const levelElement = document.getElementById('userLevel');
+    if (levelElement) {
+        levelElement.textContent = currentUser.level;
+    }
+    
+    // Update streak
+    const streakElement = document.getElementById('streakDays');
+    if (streakElement) {
+        streakElement.textContent = `${currentUser.streak}-day streak`;
+    }
+}
+
+// Initialize user data
+function initializeUser() {
+    // Check if user is logged in (for demo, we'll use localStorage)
+    const savedName = localStorage.getItem('userName');
+    if (!savedName) {
+        // For demo, ask user for their name
+        const name = prompt('Welcome to Scurry! What should we call you?', 'there');
+        if (name) {
+            currentUser.name = name;
+            localStorage.setItem('userName', name);
+        }
+    } else {
+        currentUser.name = savedName;
+    }
+    
+    updateUserGreeting();
+}
+
 // Tab Navigation
 document.addEventListener('DOMContentLoaded', function() {
+    // Initialize user
+    initializeUser();
+    
     const tabButtons = document.querySelectorAll('.tab-btn');
     const tabPanes = document.querySelectorAll('.tab-pane');
     
@@ -42,6 +100,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+function openBookDetail(bookTitle) {
+    showNotification(`Opening ${bookTitle} details...`);
+    // In a real app, this would navigate to book detail page
+}
 
 // Enhanced Quiz System
 let quizState = {

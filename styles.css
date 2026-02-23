@@ -1005,11 +1005,104 @@ h3 {
     z-index: -1;
 }
 
-/* Enhanced Book Covers */
-.book-cover, .book-cover-small, .book-cover-large {
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    position: relative;
+/* Enhanced Book Cards */
+.book-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-md);
+    background: var(--glass);
+}
+
+.book-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(90, 77, 255, 0.2);
+}
+
+.book-info-small {
+    text-align: center;
+    width: 100%;
+}
+
+.book-info-small h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.book-info-small p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Challenge Progress Styles */
+.challenge-progress {
+    margin-top: var(--spacing-md);
+}
+
+.challenge-progress .progress-bar {
+    height: 8px;
+    background: var(--glass);
+    border-radius: 4px;
     overflow: hidden;
+    margin-bottom: var(--spacing-sm);
+}
+
+.challenge-progress .progress-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Enhanced Navigation Active States */
+.tab-btn.active {
+    background: rgba(90, 77, 255, 0.1);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.tab-btn.active::before {
+    width: 100%;
+}
+
+.tab-btn:hover {
+    background: rgba(90, 77, 255, 0.05);
+    color: var(--text-secondary);
+    transform: translateY(-1px);
+}
+
+/* Focus States for Accessibility */
+.tab-btn:focus,
+.primary-btn:focus,
+.secondary-btn:focus,
+.book-card:focus,
+.game-card:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Keyboard Navigation */
+.tab-btn,
+.primary-btn,
+.secondary-btn,
+.book-card,
+.game-card {
+    position: relative;
+}
+
+.tab-btn:focus-visible,
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.book-card:focus-visible,
+.game-card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .book-cover::before, .book-cover-small::before, .book-cover-large::before {
