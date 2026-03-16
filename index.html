@@ -39,7 +39,7 @@
             <div id="home" class="tab-pane active">
                 <div class="container">
                     <div class="greeting-section">
-                        <h1 class="greeting" id="userGreeting">Good evening, Arvy</h1>
+                        <h1 class="greeting" id="userGreeting"><span class="time-prefix"></span>Good evening</span>, <span class="user-name">Arvy</span></h1>
                         <div class="xp-ring">
                             <div class="ring-progress">
                                 <div class="level" id="userLevel">7</div>
@@ -220,41 +220,52 @@
             <!-- Play Tab -->
             <div id="play" class="tab-pane">
                 <div class="container">
+                    <div class="games-section-header">
+                        <h2>Choose Your Challenge</h2>
+                        <p>Select a game mode to test your knowledge and earn XP</p>
+                    </div>
+                    
                     <div class="games-grid">
                         <div class="game-card glass-card" onclick="openMemoryMatch()">
                             <i class="fas fa-th game-icon"></i>
                             <h3>Memory Match</h3>
                             <p>Match events with themes</p>
+                            <button class="play-btn">Play</button>
                         </div>
 
                         <div class="game-card glass-card" onclick="openQuickQuiz()">
                             <i class="fas fa-question-circle game-icon"></i>
                             <h3>Quick Quiz</h3>
                             <p>Test your knowledge</p>
+                            <button class="play-btn">Play</button>
                         </div>
 
                         <div class="game-card glass-card" onclick="openTimedChallenge()">
                             <i class="fas fa-clock game-icon"></i>
                             <h3>Timed Challenge</h3>
                             <p>Race against clock</p>
+                            <button class="play-btn">Play</button>
                         </div>
 
                         <div class="game-card glass-card" onclick="openFlashcards()">
                             <i class="fas fa-layer-group game-icon"></i>
                             <h3>Flashcard Mode</h3>
                             <p>Review key concepts</p>
+                            <button class="play-btn">Play</button>
                         </div>
 
                         <div class="game-card glass-card" onclick="openSpeedRound()">
                             <i class="fas fa-bolt game-icon"></i>
                             <h3>Speed Round</h3>
                             <p>Rapid-fire questions</p>
+                            <button class="play-btn">Play</button>
                         </div>
 
                         <div class="game-card glass-card" onclick="openConceptMatch()">
                             <i class="fas fa-brain game-icon"></i>
                             <h3>Concept Match</h3>
                             <p>Connect ideas</p>
+                            <button class="play-btn">Play</button>
                         </div>
                     </div>
 
@@ -280,59 +291,41 @@
             <div id="leaderboard" class="tab-pane">
                 <div class="container">
                     <div class="leaderboard-tabs">
-                        <button class="leaderboard-tab active" data-board="global">Global</button>
-                        <button class="leaderboard-tab" data-board="friends">Friends</button>
-                        <button class="leaderboard-tab" data-board="weekly">Weekly XP</button>
+                        <div class="segmented-control">
+                            <button class="segment active" data-board="global">Global</button>
+                            <button class="segment" data-board="friends">Friends</button>
+                            <button class="segment" data-board="weekly">Weekly XP</button>
+                            <div class="active-indicator"></div>
+                        </div>
                     </div>
 
-                    <div class="leaderboard-list">
-                        <div class="leaderboard-entry current-user">
-                            <div class="rank">3</div>
-                            <div class="avatar">
-                                <i class="fas fa-user-circle"></i>
-                            </div>
-                            <div class="user-info">
-                                <div class="username">Arvy</div>
-                                <div class="user-label">You</div>
-                            </div>
-                            <div class="xp">2850 XP</div>
+                    <div class="leaderboard-rows">
+                        <div class="leaderboard-row current-user">
+                            <div class="rank-number bronze">3</div>
+                            <div class="avatar">A</div>
+                            <div class="username">Arvy</div>
+                            <div class="xp-badge">2850 XP</div>
                         </div>
 
-                        <div class="leaderboard-entry">
-                            <div class="rank gold">1</div>
-                            <div class="avatar">
-                                <i class="fas fa-book"></i>
-                            </div>
-                            <div class="user-info">
-                                <div class="username">Bookworm92</div>
-                            </div>
-                            <div class="xp">3420 XP</div>
+                        <div class="leaderboard-row">
+                            <div class="rank-number gold">1</div>
+                            <div class="avatar">B</div>
+                            <div class="username">Bookworm92</div>
+                            <div class="xp-badge">3420 XP</div>
                         </div>
 
-                        <div class="leaderboard-entry">
-                            <div class="rank silver">2</div>
-                            <div class="avatar">
-                                <i class="fas fa-gamepad"></i>
-                            </div>
-                            <div class="user-info">
-                                <div class="username">QuizMaster</div>
-                            </div>
-                            <div class="xp">3100 XP</div>
+                        <div class="leaderboard-row">
+                            <div class="rank-number silver">2</div>
+                            <div class="avatar">Q</div>
+                            <div class="username">QuizMaster</div>
+                            <div class="xp-badge">3100 XP</div>
                         </div>
 
-                        <div class="leaderboard-entry locked">
-                            <div class="rank">4</div>
-                            <div class="avatar">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <div class="user-info">
-                                <div class="username">ReaderPro</div>
-                            </div>
-                            <div class="xp">2650 XP</div>
-                            <div class="lock-overlay">
-                                <i class="fas fa-lock"></i>
-                                <span>Premium</span>
-                            </div>
+                        <div class="leaderboard-row">
+                            <div class="rank-number">4</div>
+                            <div class="avatar">R</div>
+                            <div class="username">ReaderPro</div>
+                            <div class="xp-badge">2650 XP</div>
                         </div>
                     </div>
                 </div>
@@ -341,31 +334,84 @@
             <!-- Profile Tab -->
             <div id="profile" class="tab-pane">
                 <div class="container">
-                    <div class="glass-card profile-header">
-                        <div class="avatar-section">
-                            <div class="avatar-large">
-                                <i class="fas fa-user-circle"></i>
+                    <div class="profile-header">
+                        <div class="avatar-large">A</div>
+                        <div class="profile-name">Arvy</div>
+                        <div class="profile-level">Level 7 • 2850 XP</div>
+                        <button class="change-avatar-btn">Change Avatar</button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-tile">
+                            <div class="stat-icon">
+                                <i class="fas fa-book"></i>
                             </div>
-                            <button class="change-avatar">Change Avatar</button>
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Books Completed</div>
                         </div>
-                        <div class="profile-info">
-                            <h2>Arvy</h2>
-                            <div class="level-info">
-                                <span class="level-badge">Level 7</span>
-                                <span class="total-xp">2850 XP</span>
+                        <div class="stat-tile">
+                            <div class="stat-icon">
+                                <i class="fas fa-fire"></i>
                             </div>
-                            <div class="premium-status">
-                                <i class="fas fa-lock"></i>
-                                <span>Free Member</span>
-                                <button class="upgrade-btn">Upgrade</button>
+                            <div class="stat-number">7</div>
+                            <div class="stat-label">Current Streak</div>
+                        </div>
+                        <div class="stat-tile">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-number">85%</div>
+                            <div class="stat-label">Avg Quiz Score</div>
+                        </div>
+                        <div class="stat-tile">
+                            <div class="stat-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Global Rank</div>
+                        </div>
+                    </div>
+
+                    <div class="badges-section">
+                        <h3>Badges</h3>
+                        <div class="badge-list">
+                            <div class="badge-item">
+                                <div class="badge-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="badge-info">
+                                    <div class="badge-name">Week Warrior</div>
+                                    <div class="badge-condition">7-day streak</div>
+                                </div>
+                            </div>
+                            <div class="badge-item">
+                                <div class="badge-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="badge-info">
+                                    <div class="badge-name">Quiz Master</div>
+                                    <div class="badge-condition">Score 85%+ average</div>
+                                </div>
+                            </div>
+                            <div class="badge-item locked">
+                                <div class="badge-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="badge-info">
+                                    <div class="badge-name">Elite Reader</div>
+                                    <div class="badge-condition">Complete 50 books</div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="glass-card stats-grid">
-                        <div class="stat-item">
-                            <i class="fas fa-book"></i>
-                            <div class="stat-value">0</div>
+                    <div class="upgrade-banner">
+                        <h3>Unlock Premium Features</h3>
+                        <p>Get unlimited books, exclusive content, and advanced analytics</p>
+                        <button class="upgrade-btn">Upgrade to Premium</button>
+                    </div>
+                </div>
+            </div>
                             <div class="stat-label">Books Completed</div>
                         </div>
                         <div class="stat-item">
@@ -418,12 +464,21 @@
                     <button class="close-btn" onclick="closeMemoryMatch()">&times;</button>
                 </div>
                 <div class="game-stats">
-                    <div class="stat">Moves: <span id="moves">0</span></div>
-                    <div class="stat">Pairs: <span id="pairs">0/5</span></div>
-                    <div class="stat">Score: <span id="score">100</span></div>
+                    <div class="game-stat">
+                        <div class="stat-label">Moves</div>
+                        <div class="stat-value" id="movesCount">0</div>
+                    </div>
+                    <div class="game-stat">
+                        <div class="stat-label">Pairs</div>
+                        <div class="stat-value" id="pairsCount">0/6</div>
+                    </div>
+                    <div class="game-stat">
+                        <div class="stat-label">Score</div>
+                        <div class="stat-value" id="gameScore">0</div>
+                    </div>
                 </div>
                 <div class="game-board" id="gameBoard">
-                    <!-- Game cards will be generated here -->
+                    <!-- Game board will be generated here -->
                 </div>
                 <div class="game-controls">
                     <button class="primary-btn" onclick="initMemoryMatch()">New Game</button>

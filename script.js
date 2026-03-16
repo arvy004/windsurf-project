@@ -21,7 +21,10 @@ function updateUserGreeting() {
     const greeting = getGreetingForTime(new Date());
     const greetingElement = document.getElementById('userGreeting');
     if (greetingElement) {
-        greetingElement.textContent = `${greeting}, ${currentUser.name}`;
+        const timePrefix = greetingElement.querySelector('.time-prefix');
+        const userName = greetingElement.querySelector('.user-name');
+        if (timePrefix) timePrefix.textContent = greeting;
+        if (userName) userName.textContent = currentUser.name;
     }
     
     // Update level
@@ -77,18 +80,39 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Initialize Memory Match game
-    initMemoryMatch();
+    // DO NOT initialize Memory Match game on load - PART NINE FIX
+    // initMemoryMatch(); // REMOVED - This was causing auto-open
     
-    // Leaderboard tabs
-    const leaderboardTabs = document.querySelectorAll('.leaderboard-tab');
-    leaderboardTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            leaderboardTabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
+    // Leaderboard tabs - iOS Segmented Control
+    const leaderboardSegments = document.querySelectorAll('.segment');
+    leaderboardSegments.forEach(segment => {
+        segment.addEventListener('click', () => {
+            const indicator = segment.parentElement.querySelector('.active-indicator');
+            const segmentIndex = Array.from(leaderboardSegments).indexOf(segment);
+            
+            // Update active states
+            leaderboardSegments.forEach(s => s.classList.remove('active'));
+            segment.classList.add('active');
+            
+            // Animate indicator
+            const segmentWidth = segment.offsetWidth;
+            const segmentLeft = segment.offsetLeft;
+            indicator.style.width = `${segmentWidth}px`;
+            indicator.style.transform = `translateX(${segmentLeft}px)`;
+            
             // In a real app, this would load different leaderboard data
         });
     });
+    
+    // Initialize segmented control indicator position
+    const activeSegment = document.querySelector('.segment.active');
+    if (activeSegment) {
+        const indicator = activeSegment.parentElement.querySelector('.active-indicator');
+        if (indicator) {
+            indicator.style.width = `${activeSegment.offsetWidth}px`;
+            indicator.style.transform = `translateX(${activeSegment.offsetLeft}px)`;
+        }
+    }
     
     // Filter chips
     const filterChips = document.querySelectorAll('.chip');
@@ -457,7 +481,7 @@ function showNotification(message) {
     }, 3000);
 }
 
-// Memory Match Game
+// Memory Match Game - PART NINE: MODAL FIX
 let gameState = {
     cards: [],
     selectedCards: [],
@@ -469,6 +493,24 @@ let gameState = {
 
 const themes = ['Faith', 'Family', 'Survival', 'Memory', 'Justice'];
 const events = ['Deportation', 'Auschwitz', 'Death March', 'Liberation', 'Testimony'];
+
+function openMemoryMatch() {
+    const modal = document.getElementById('memoryMatchModal');
+    if (modal) {
+        modal.classList.add('active');
+        initMemoryMatch();
+    }
+}
+
+function closeMemoryMatch() {
+    const modal = document.getElementById('memoryMatchModal');
+    if (modal) {
+        modal.classList.add('closing');
+        setTimeout(() => {
+            modal.classList.remove('active', 'closing');
+        }, 250);
+    }
+}
 
 function initMemoryMatch() {
     const gameBoard = document.getElementById('gameBoard');
@@ -485,146 +527,132 @@ function initMemoryMatch() {
     };
     
     // Create card pairs
-    const allItems = [...themes, ...events];
-    gameState.cards = allItems.map((item, index) => ({
-        id: index,
-        content: item,
-        type: index < themes.length ? 'theme' : 'event',
-        isFlipped: false,
-        isMatched: false
-    })).sort(() => Math.random() - 0.5);
+    const cardPairs = [];
+    themes.forEach((theme, index) => {
+        cardPairs.push({ id: index * 2, type: 'theme', content: theme });
+        cardPairs.push({ id: index * 2 + 1, type: 'theme', content: theme });
+    });
     
-    // Render cards
+    events.forEach((event, index) => {
+        cardPairs.push({ id: (index + 5) * 2, type: 'event', content: event });
+        cardPairs.push({ id: (index + 5) * 2 + 1, type: 'event', content: event });
+    });
+    
+    // Shuffle cards
+    gameState.cards = cardPairs.sort(() => Math.random() - 0.5);
+    
+    // Create game board
     gameBoard.innerHTML = '';
-    gameState.cards.forEach(card => {
-        const cardElement = createCardElement(card);
+    gameBoard.style.display = 'grid';
+    gameBoard.style.gridTemplateColumns = 'repeat(4, 1fr)';
+    gameBoard.style.gap = '12px';
+    
+    gameState.cards.forEach((card, index) => {
+        const cardElement = document.createElement('div');
+        cardElement.className = 'memory-card';
+        cardElement.dataset.index = index;
+        cardElement.innerHTML = `
+            <div class="card-front">?</div>
+            <div class="card-back">${card.content}</div>
+        `;
+        
+        cardElement.addEventListener('click', () => selectCard(index));
         gameBoard.appendChild(cardElement);
     });
     
     updateGameStats();
 }
 
-function createCardElement(card) {
-    const cardDiv = document.createElement('div');
-    cardDiv.className = 'game-card';
-    cardDiv.dataset.id = card.id;
-    
-    if (card.isFlipped || card.isMatched) {
-        cardDiv.classList.add(card.isMatched ? 'matched' : 'flipped');
-        cardDiv.innerHTML = `
-            <div>
-                <i class="fas ${card.type === 'theme' ? 'fa-brain' : 'fa-calendar'}"></i>
-                <div>${card.content}</div>
-            </div>
-        `;
-    } else {
-        cardDiv.innerHTML = '<i class="fas fa-question"></i>';
-    }
-    
-    cardDiv.addEventListener('click', () => flipCard(card.id));
-    
-    return cardDiv;
-}
-
-function flipCard(cardId) {
+function selectCard(index) {
     if (gameState.isProcessing) return;
     
-    const card = gameState.cards.find(c => c.id === cardId);
-    if (!card || card.isFlipped || card.isMatched) return;
+    const card = gameState.cards[index];
+    const cardElement = document.querySelectorAll('.memory-card')[index];
+    
+    if (card.isFlipped || card.isMatched) return;
     
     // Flip the card
     card.isFlipped = true;
-    gameState.selectedCards.push(card);
-    
-    // Update the UI
-    const cardElement = document.querySelector(`[data-id="${cardId}"]`);
     cardElement.classList.add('flipped');
-    cardElement.innerHTML = `
-        <div>
-            <i class="fas ${card.type === 'theme' ? 'fa-brain' : 'fa-calendar'}"></i>
-            <div>${card.content}</div>
-        </div>
-    `;
     
-    // Check for match if two cards are selected
+    gameState.selectedCards.push(index);
+    
     if (gameState.selectedCards.length === 2) {
         gameState.isProcessing = true;
         gameState.moves++;
-        updateGameStats();
         
-        setTimeout(() => checkForMatch(), 1000);
-    }
-}
-
-function checkForMatch() {
-    const [card1, card2] = gameState.selectedCards;
-    
-    // Check if they match (theme with event)
-    const isMatch = (card1.type === 'theme' && card2.type === 'event') ||
-                   (card1.type === 'event' && card2.type === 'theme');
-    
-    if (isMatch) {
-        // Mark as matched
-        card1.isMatched = true;
-        card2.isMatched = true;
+        const [index1, index2] = gameState.selectedCards;
+        const card1 = gameState.cards[index1];
+        const card2 = gameState.cards[index2];
         
-        const cardElement1 = document.querySelector(`[data-id="${card1.id}"]`);
-        const cardElement2 = document.querySelector(`[data-id="${card2.id}"]`);
-        
-        cardElement1.classList.remove('flipped');
-        cardElement1.classList.add('matched');
-        cardElement2.classList.remove('flipped');
-        cardElement2.classList.add('matched');
-        
-        gameState.matchedPairs++;
-        
-        // Check for game completion
-        if (gameState.matchedPairs === themes.length) {
+        if (card1.content === card2.content) {
+            // Match found
             setTimeout(() => {
-                alert(`Game Complete! Score: ${gameState.score}`);
-                showConfetti();
-            }, 500);
+                card1.isMatched = true;
+                card2.isMatched = true;
+                cardElement.classList.add('matched');
+                document.querySelectorAll('.memory-card')[index2].classList.add('matched');
+                
+                gameState.matchedPairs++;
+                gameState.score += 10;
+                gameState.selectedCards = [];
+                gameState.isProcessing = false;
+                
+                updateGameStats();
+                
+                if (gameState.matchedPairs === 5) {
+                    // Game won
+                    showNotification(`Memory Match Complete! Score: ${gameState.score}`);
+                    updateUserXP(gameState.score);
+                }
+            }, 600);
+        } else {
+            // No match
+            setTimeout(() => {
+                card1.isFlipped = false;
+                card2.isFlipped = false;
+                cardElement.classList.remove('flipped');
+                document.querySelectorAll('.memory-card')[index2].classList.remove('flipped');
+                
+                gameState.selectedCards = [];
+                gameState.isProcessing = false;
+                gameState.score = Math.max(0, gameState.score - 5);
+                
+                updateGameStats();
+            }, 1000);
         }
-    } else {
-        // Flip back
-        card1.isFlipped = false;
-        card2.isFlipped = false;
-        
-        const cardElement1 = document.querySelector(`[data-id="${card1.id}"]`);
-        const cardElement2 = document.querySelector(`[data-id="${card2.id}"]`);
-        
-        cardElement1.classList.remove('flipped');
-        cardElement1.innerHTML = '<i class="fas fa-question"></i>';
-        cardElement2.classList.remove('flipped');
-        cardElement2.innerHTML = '<i class="fas fa-question"></i>';
-        
-        // Decrease score
-        gameState.score = Math.max(0, gameState.score - 2);
     }
-    
-    gameState.selectedCards = [];
-    gameState.isProcessing = false;
-    updateGameStats();
 }
 
 function updateGameStats() {
-    document.getElementById('moves').textContent = gameState.moves;
-    document.getElementById('pairs').textContent = `${gameState.matchedPairs}/${themes.length}`;
-    document.getElementById('score').textContent = gameState.score;
+    const movesElement = document.getElementById('movesCount');
+    const pairsElement = document.getElementById('pairsCount');
+    const scoreElement = document.getElementById('gameScore');
+    
+    if (movesElement) movesElement.textContent = gameState.moves;
+    if (pairsElement) pairsElement.textContent = `${gameState.matchedPairs}/5`;
+    if (scoreElement) scoreElement.textContent = gameState.score;
 }
 
-function openMemoryMatch() {
-    document.getElementById('memoryMatchModal').classList.add('active');
-    initMemoryMatch();
+// Game Functions
+function openQuickQuiz() {
+    showNotification('Quick Quiz coming soon!');
 }
 
-function closeMemoryMatch() {
-    document.getElementById('memoryMatchModal').classList.remove('active');
+function openTimedChallenge() {
+    showNotification('Timed Challenge coming soon!');
 }
 
-function openBookDetail(bookTitle) {
-    // In a real app, this would navigate to book detail
-    alert(`Opening details for ${bookTitle}`);
+function openFlashcards() {
+    showNotification('Flashcard Mode coming soon!');
+}
+
+function openSpeedRound() {
+    showNotification('Speed Round coming soon!');
+}
+
+function openConceptMatch() {
+    showNotification('Concept Match coming soon!');
 }
 
 function showConfetti() {
